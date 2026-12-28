@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusRing — Pomodoro Study Timer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>FocusRing</h1>
+        <p class="subtitle">Distraction-free Pomodoro timer &amp; study task list</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="soundToggle" class="btn btn-ghost btn-sm" type="button">Sound: On</button>
+        <button id="themeToggle" class="btn btn-ghost btn-sm" type="button">Dark mode</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card timer-card">
+        <div class="mode-tabs" role="tablist" aria-label="Timer modes">
+          <button class="mode-tab active" data-mode="focus" type="button" role="tab">Focus</button>
+          <button class="mode-tab" data-mode="short" type="button" role="tab">Short Break</button>
+          <button class="mode-tab" data-mode="long" type="button" role="tab">Long Break</button>
+        </div>
+
+        <div class="ring-container">
+          <svg class="progress-ring" viewBox="0 0 240 240" width="240" height="240" aria-hidden="true">
+            <circle class="ring-bg" cx="120" cy="120" r="104" />
+            <circle class="ring-fg" id="progressCircle" cx="120" cy="120" r="104" />
+          </svg>
+          <div class="timer-center">
+            <div class="time-display" id="timeDisplay">25:00</div>
+            <div class="active-mode-label" id="modeLabel">Ready to focus</div>
+          </div>
+        </div>
+
+        <p class="active-task-banner">
+          Working on: <strong id="activeTaskName">No task selected</strong>
+        </p>
+
+        <div class="timer-controls">
+          <button id="startPauseBtn" class="btn btn-primary btn-lg" type="button">Start</button>
+          <button id="resetBtn" class="btn btn-ghost btn-lg" type="button">Reset</button>
+          <button id="skipBtn" class="btn btn-ghost btn-lg" type="button">Skip</button>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-value" id="sessionsToday">0</span>
+            <span class="stat-label">Sessions today</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="minutesToday">0m</span>
+            <span class="stat-label">Focused today</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="cycleCounter">1 / 4</span>
+            <span class="stat-label">Current cycle</span>
+          </div>
+        </div>
+
+        <details class="settings-box">
+          <summary>Timer durations (minutes)</summary>
+          <form id="settingsForm" class="settings-grid">
+            <label>Focus
+              <input type="number" id="focusMinutes" min="1" max="90" value="25" required />
+            </label>
+            <label>Short Break
+              <input type="number" id="shortMinutes" min="1" max="30" value="5" required />
+            </label>
+            <label>Long Break
+              <input type="number" id="longMinutes" min="1" max="60" value="15" required />
+            </label>
+            <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+          </form>
+        </details>
+      </section>
+
+      <section class="card tasks-card">
+        <div class="card-header">
+          <h2>Study Tasks</h2>
+          <button id="clearCompletedBtn" class="link-btn" type="button">Clear completed</button>
+        </div>
+
+        <form id="taskForm" class="task-form" autocomplete="off">
+          <label class="sr-only" for="taskInput">Add a study task</label>
+          <input type="text" id="taskInput" placeholder="e.g. Revise C pointers, Solve 3 math problems" maxlength="80" required />
+          <button type="submit" class="btn btn-primary">Add</button>
+        </form>
+
+        <ul id="taskList" class="task-list"></ul>
+        <p id="taskEmpty" class="empty-state">No tasks yet. Add what you want to finish in your next focus session.</p>
+
+        <div class="shortcuts-note">
+          Shortcuts: <kbd>Space</kbd> Start/Pause &nbsp;|&nbsp; <kbd>R</kbd> Reset timer
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
